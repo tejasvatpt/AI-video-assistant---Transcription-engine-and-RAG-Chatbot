@@ -1,0 +1,65 @@
+{
+  "project": "AI Video Assistant - Permanent History & RAG Persistence",
+  "stories": [
+    {
+      "id": "db-persistence",
+      "title": "SQLite persistence layer with SQLAlchemy",
+      "description": "Create SQLAlchemy database engine, session management, AnalysisHistory ORM model, automatic table initialization, and persistent storage in backend/data/history.db.",
+      "passes": true
+    },
+    {
+      "id": "history-api",
+      "title": "FastAPI history endpoints and pipeline auto-save",
+      "description": "Add /api/v1/history POST, GET list (newest first), GET by id, and DELETE by id endpoints; auto-save successful /api/v1/pipeline results without saving failures.",
+      "passes": true
+    },
+    {
+      "id": "rag-persistence",
+      "title": "RAG persistence across FastAPI restarts",
+      "description": "Ensure ChromaDB path is consistent, detect existing session vectors in ChromaDB, and reconstruct RAG chains via load_rag_chain without unnecessary re-embedding when rag_sessions is empty after restart.",
+      "passes": true
+    },
+    {
+      "id": "frontend-history",
+      "title": "Frontend API client and History page integration",
+      "description": "Add history functions to frontend/api_client.py, remove st.session_state.analysis_history as permanent store, fetch history from FastAPI on History page, display metadata + summary preview, and support Open Analysis and Delete.",
+      "passes": true
+    },
+    {
+      "id": "tests",
+      "title": "Automated tests for history CRUD, pipeline auto-save, and RAG restart persistence",
+      "description": "Add pytest tests using temporary SQLite DB and ChromaDB to verify CRUD, newest-first ordering, pipeline auto-save/no-save-on-error, and RAG query after simulated restart.",
+      "passes": true
+    },
+    {
+      "id": "docs-and-e2e-verify",
+      "title": "Update README and verify FastAPI + Streamlit restart persistence",
+      "description": "Document database architecture, location, dependencies, and new endpoints in README.md, and verify FastAPI + Streamlit persistence across restarts.",
+      "passes": true
+    },
+    {
+      "id": "backend-docker",
+      "title": "Create backend Dockerfile, .dockerignore, and fix requirements.txt",
+      "description": "Fix invalid/missing entries in backend/requirements.txt, create backend/.dockerignore and backend/Dockerfile using Python 3.11, ffmpeg, and Uvicorn on 0.0.0.0:${PORT:-8000}, and verify image build.",
+      "passes": true
+    },
+    {
+      "id": "frontend-docker",
+      "title": "Create frontend Dockerfile and .dockerignore",
+      "description": "Create frontend/.dockerignore and frontend/Dockerfile using Python 3.11, frontend/requirements.txt, and Streamlit on 0.0.0.0:8501, and verify image build.",
+      "passes": true
+    },
+    {
+      "id": "docker-compose",
+      "title": "Create root docker-compose.yml with networking, healthchecks, and volumes",
+      "description": "Create docker-compose.yml defining backend and frontend services, shared network, healthcheck, depends_on, AI_VIDEO_API_URL=http://backend:8000/api/v1, env_file, and persistent volumes for downloads, data, and vector_db.",
+      "passes": true
+    },
+    {
+      "id": "e2e-docker-verify",
+      "title": "Build, start, and verify full Docker Compose stack",
+      "description": "Run docker compose up -d --build, verify backend health and /docs, frontend on 8501, frontend-to-backend API communication, container logs, env vars, and persistent storage.",
+      "passes": false
+    }
+  ]
+}
